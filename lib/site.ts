@@ -233,14 +233,14 @@ export const projectCategories: ProjectCategory[] = [
 ];
 
 export const certifications = [
-  'Presentación de nuevos equipos y tecnologías ofrecido por York',
-  'Nuevos refrigerantes ofrecido por Carrier',
+  'Presentación de nuevos equipos y tecnologías ofrecida por York',
+  'Nuevos refrigerantes ofrecidos por Carrier',
   'Buenas prácticas en instalación y mantenimiento de cuartos fríos',
   'Sistemas Inverter ofrecido por LG',
   'Diseño e interpretación de diagramas eléctricos',
   'Diseño, instalación y arranque de equipos Multi V LG',
   'Diseño e instalación de equipos VRV Daikin',
-  'Conocimientos en diseños e instalaciones con normas LEED'
+  'Conocimientos en diseño e instalaciones con normas LEED'
 ];
 
 export const values = [
@@ -284,4 +284,8 @@ export function getWhatsAppUrl(message = 'Hola, vengo de la web y deseo solicita
 
 export function getMapUrl() {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`;
+}
+
+export function getMapEmbedUrl() {
+  return `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`;
 }

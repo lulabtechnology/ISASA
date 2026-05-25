@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { ContactForm } from '@/components/ContactForm';
 import { CTA } from '@/components/CTA';
 import { PageHero } from '@/components/PageHero';
-import { getMapUrl, getWhatsAppUrl, site } from '@/lib/site';
+import { getMapEmbedUrl, getMapUrl, getWhatsAppUrl, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contacto',
-  description: 'Contacta a ISASA Panamá para solicitar cotizaciones de aire acondicionado, refrigeración, ductos, mantenimiento, reparación, ventilación y asesoría técnica.'
+  description: 'Contacta a ISASA Panamá para solicitar cotizaciones de aire acondicionado, refrigeración, ductos, mantenimiento, reparación, ventilación y asesoría técnica.',
+  alternates: { canonical: '/contacto/' },
+  openGraph: { url: '/contacto/' }
 };
 
 export default function ContactoPage() {
@@ -64,6 +66,14 @@ export default function ContactoPage() {
             <span className="eyebrow">Ubicación</span>
             <h2>Río Abajo, Panamá</h2>
             <p>{site.address}</p>
+            <div className="map-embed" aria-label="Mapa de ubicación de ISASA Panamá en Río Abajo">
+              <iframe
+                title="Ubicación de ISASA Panamá en Google Maps"
+                src={getMapEmbedUrl()}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
             <div className="hero-actions">
               <a className="btn btn-primary" href={getMapUrl()} target="_blank" rel="noreferrer">Abrir en Google Maps</a>
               <a className="btn btn-secondary" href={getWhatsAppUrl('Hola, vengo de la web de ISASA Panamá. Deseo coordinar una visita o solicitar información.')} target="_blank" rel="noreferrer">Coordinar por WhatsApp</a>

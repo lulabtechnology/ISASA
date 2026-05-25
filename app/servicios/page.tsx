@@ -7,7 +7,9 @@ import { services } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Servicios',
-  description: 'Servicios de diseño, instalación, mantenimiento, reparación, limpieza de ductos, refrigeración, VRF, agua helada, ventilación e inspecciones técnicas en Panamá.'
+  description: 'Servicios de diseño, instalación, mantenimiento, reparación, limpieza de ductos, refrigeración, VRF, agua helada, ventilación e inspecciones técnicas en Panamá.',
+  alternates: { canonical: '/servicios/' },
+  openGraph: { url: '/servicios/' }
 };
 
 export default function ServiciosPage() {

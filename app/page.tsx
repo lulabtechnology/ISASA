@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CTA } from '@/components/CTA';
@@ -5,6 +6,11 @@ import { ProjectCategoryCard } from '@/components/ProjectCategoryCard';
 import { SectionHeading } from '@/components/SectionHeading';
 import { ServiceCard } from '@/components/ServiceCard';
 import { getWhatsAppUrl, projectCategories, services, site } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: '/' }
+};
 
 export default function HomePage() {
   return (

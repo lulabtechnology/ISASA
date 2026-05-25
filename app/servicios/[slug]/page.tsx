@@ -22,7 +22,14 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: service.title,
     description: service.short,
-    keywords: service.seoKeywords
+    keywords: service.seoKeywords,
+    alternates: { canonical: `/servicios/${service.slug}/` },
+    openGraph: {
+      title: service.title,
+      description: service.short,
+      url: `/servicios/${service.slug}/`,
+      images: [{ url: service.image, alt: service.title }]
+    }
   };
 }
 

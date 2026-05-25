@@ -7,7 +7,9 @@ import { certifications, site, values } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Nosotros',
-  description: 'Conoce la historia, misión, visión, valores y respaldo técnico de Ingeniería y Sistemas Acondicionados, S.A. en Panamá.'
+  description: 'Conoce la historia, misión, visión, valores y respaldo técnico de Ingeniería y Sistemas Acondicionados, S.A. en Panamá.',
+  alternates: { canonical: '/nosotros/' },
+  openGraph: { url: '/nosotros/' }
 };
 
 export default function NosotrosPage() {

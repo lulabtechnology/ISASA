@@ -5,30 +5,34 @@ import { useEffect, useState } from 'react';
 import { site } from '@/lib/site';
 
 export function Preloader() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [closing, setClosing] = useState(false);
 
   useEffect(() => {
-    const alreadySeen = sessionStorage.getItem('isasa-preloader-seen');
-    if (alreadySeen) return;
+    const alreadySeen = window.sessionStorage.getItem('isasa-preloader-seen') === 'true';
+    const closeDelay = alreadySeen ? 320 : 1250;
+    const hideDelay = alreadySeen ? 620 : 1750;
 
-    setVisible(true);
-    const closeTimer = window.setTimeout(() => setClosing(true), 1250);
+    document.body.classList.add('body--preloading');
+
+    const closeTimer = window.setTimeout(() => setClosing(true), closeDelay);
     const hideTimer = window.setTimeout(() => {
-      sessionStorage.setItem('isasa-preloader-seen', 'true');
+      window.sessionStorage.setItem('isasa-preloader-seen', 'true');
+      document.body.classList.remove('body--preloading');
       setVisible(false);
-    }, 1750);
+    }, hideDelay);
 
     return () => {
       window.clearTimeout(closeTimer);
       window.clearTimeout(hideTimer);
+      document.body.classList.remove('body--preloading');
     };
   }, []);
 
   if (!visible) return null;
 
   return (
-    <div className={`preloader ${closing ? 'preloader--closing' : ''}`} aria-label="Cargando sitio de ISASA Panamá">
+    <div className={`preloader ${closing ? 'preloader--closing' : ''}`} role="status" aria-live="polite" aria-label="Cargando sitio de ISASA Panamá">
       <div className="preloader__halo" />
       <div className="preloader__card">
         <Image src={site.logo} alt="Logo de ISASA Panamá" width={340} height={210} priority />

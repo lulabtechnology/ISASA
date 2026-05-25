@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 import { services, site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseRoutes = ['', '/nosotros', '/servicios', '/proyectos', '/contacto'];
-  const serviceRoutes = services.map((service) => `/servicios/${service.slug}`);
+  const baseRoutes = ['', '/nosotros/', '/servicios/', '/proyectos/', '/contacto/'];
+  const serviceRoutes = services.map((service) => `/servicios/${service.slug}/`);
   const now = new Date();
 
   return [...baseRoutes, ...serviceRoutes].map((route) => ({

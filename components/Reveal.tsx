@@ -1,15 +1,18 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 export function Reveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
     if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => element.classList.add('is-visible'));
+      document.querySelectorAll<HTMLElement>('.reveal').forEach((element) => element.classList.add('is-visible'));
       return;
     }
 
+    const observed = new WeakSet<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -19,12 +22,28 @@ export function Reveal() {
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
     );
 
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+    const observeReveals = () => {
+      document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)').forEach((element) => {
+        if (!observed.has(element)) {
+          observed.add(element);
+          observer.observe(element);
+        }
+      });
+    };
+
+    observeReveals();
+
+    const mutationObserver = new MutationObserver(() => observeReveals());
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   return null;
 }

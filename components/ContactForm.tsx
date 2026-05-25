@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useMemo, useRef, useState } from 'react';
 import { getWhatsAppUrl, services, site } from '@/lib/site';
 
 type FormState = {
@@ -24,6 +24,7 @@ const initialState: FormState = {
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [sent, setSent] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const composedMessage = useMemo(() => {
     return [
@@ -39,6 +40,7 @@ export function ContactForm() {
 
   function updateField(field: keyof FormState, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
+    setSent(false);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -49,24 +51,34 @@ export function ContactForm() {
     setSent(true);
   }
 
+  function handleWhatsApp() {
+    if (!formRef.current?.reportValidity()) return;
+    window.open(getWhatsAppUrl(composedMessage), '_blank', 'noopener,noreferrer');
+  }
+
   return (
-    <form className="contact-form reveal" onSubmit={handleSubmit}>
+    <form className="contact-form reveal" onSubmit={handleSubmit} ref={formRef}>
+      <div className="form-intro">
+        <span className="eyebrow">Solicitud técnica</span>
+        <h2>Cuéntanos qué necesita tu proyecto</h2>
+        <p>La información se prepara automáticamente para enviarla al correo oficial o por WhatsApp, con los datos mínimos que ISASA Panamá necesita para orientar la cotización.</p>
+      </div>
       <div className="form-grid">
         <label>
           Nombre
-          <input required value={form.nombre} onChange={(event) => updateField('nombre', event.target.value)} />
+          <input required autoComplete="name" value={form.nombre} onChange={(event) => updateField('nombre', event.target.value)} />
         </label>
         <label>
           Empresa
-          <input value={form.empresa} onChange={(event) => updateField('empresa', event.target.value)} />
+          <input autoComplete="organization" value={form.empresa} onChange={(event) => updateField('empresa', event.target.value)} />
         </label>
         <label>
           Teléfono
-          <input required value={form.telefono} onChange={(event) => updateField('telefono', event.target.value)} />
+          <input required inputMode="tel" autoComplete="tel" value={form.telefono} onChange={(event) => updateField('telefono', event.target.value)} />
         </label>
         <label>
           Correo
-          <input required type="email" value={form.correo} onChange={(event) => updateField('correo', event.target.value)} />
+          <input required type="email" autoComplete="email" value={form.correo} onChange={(event) => updateField('correo', event.target.value)} />
         </label>
         <label className="full">
           Servicio requerido
@@ -83,10 +95,10 @@ export function ContactForm() {
         </label>
       </div>
       <div className="form-actions">
-        <button className="btn btn-primary" type="submit">Enviar por correo</button>
-        <a className="btn btn-secondary" href={getWhatsAppUrl(composedMessage)} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>
+        <button className="btn btn-primary" type="submit">Preparar correo</button>
+        <button className="btn btn-secondary" type="button" onClick={handleWhatsApp}>Enviar por WhatsApp</button>
       </div>
-      {sent && <p className="form-note">Se abrió tu aplicación de correo con la solicitud preparada para {site.email}.</p>}
+      {sent && <p className="form-note">Se abrió tu aplicación de correo con la solicitud preparada para {site.email}. Revisa el mensaje y presiona enviar.</p>}
     </form>
   );
 }

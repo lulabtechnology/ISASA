@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { ProjectCategory } from '@/lib/site';
 
 type Props = {
@@ -15,7 +16,7 @@ export function ProjectCategoryCard({ category }: Props) {
         <span>{category.subtitle}</span>
         <h3>{category.title}</h3>
         <p>{category.description}</p>
-        <a href={`/proyectos/#galeria-${category.slug}`}>Ver imágenes</a>
+        <Link href={`/proyectos/#galeria-${category.slug}`}>Ver imágenes</Link>
       </div>
     </article>
   );

@@ -22,8 +22,8 @@ export function SiteFooter() {
         </div>
         <div>
           <h3>Servicios</h3>
-          <ul className="footer-links">
-            {services.slice(0, 6).map((service) => <li key={service.slug}><Link href={`/servicios/${service.slug}/`}>{service.title}</Link></li>)}
+          <ul className="footer-links footer-links--services">
+            {services.map((service) => <li key={service.slug}><Link href={`/servicios/${service.slug}/`}>{service.title}</Link></li>)}
           </ul>
         </div>
         <div>
@@ -38,7 +38,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {year} {site.legalName}. Todos los derechos reservados.</span>
+        <span>© {year} {site.legalName} · Todos los derechos reservados.</span>
         <a href="https://www.lulabtech.com/" target="_blank" rel="noreferrer">Desarrollado por LulabTech</a>
       </div>
     </footer>

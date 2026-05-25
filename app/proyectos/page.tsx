@@ -8,7 +8,9 @@ import { projectCategories } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Proyectos',
-  description: 'Galerías reales de trabajos de ISASA Panamá en sistemas VRF, ductos, cuartos fríos, agua helada, ventilación, expansión directa, limpieza y mantenimiento.'
+  description: 'Galerías reales de trabajos de ISASA Panamá en sistemas VRF, ductos, cuartos fríos, agua helada, ventilación, expansión directa, limpieza y mantenimiento.',
+  alternates: { canonical: '/proyectos/' },
+  openGraph: { url: '/proyectos/' }
 };
 
 export default function ProyectosPage() {
