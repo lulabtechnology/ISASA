@@ -12,7 +12,7 @@ export const site = {
   instagramHandle: '@isasapanama',
   instagramUrl: 'https://www.instagram.com/isasapanama/',
   address: 'Río Abajo, calle 7, galera color gris, frente a Unicola, Panamá',
-  mapQuery: 'Río Abajo calle 7 galera color gris frente a Unicola Panamá',
+  mapQuery: 'Tecno Acero Panamá, C. 88 Oeste Calle 7ma, Río Abajo, Panamá',
   schedule: ['Lunes a viernes: 7:30 a.m. a 4:30 p.m.', 'Sábados: 7:30 a.m. a 11:30 a.m.', 'Domingos: cerrado'],
   founded: '2010',
   logo: '/brand/logo-isasa.png',
@@ -97,7 +97,7 @@ export const services: Service[] = [
     slug: 'sistemas-vrf-vrv',
     title: 'Sistemas VRF, VRV y Multi V',
     eyebrow: 'Tecnología para climatización eficiente',
-    short: 'Trabajamos con sistemas de volumen variable de refrigerante y soluciones Multi V para proyectos de mayor exigencia técnica.',
+    short: 'Trabajamos con sistemas de volumen variable de refrigerante y soluciones VRF para proyectos de mayor exigencia técnica.',
     description:
       'La empresa cuenta con conocimientos en diseño, instalación y arranque de equipos Multi V LG, además de experiencia en diseño e instalación de equipos VRV Daikin y sistemas de volumen variable de refrigerante para proyectos comerciales e industriales.',
     image: '/images/projects/sistemas-vrf/sistemas-vrf-03.webp',

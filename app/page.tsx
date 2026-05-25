@@ -103,7 +103,7 @@ export default function HomePage() {
 
       <section className="section-padding">
         <div className="container">
-          <SectionHeading eyebrow="Proyectos y trabajos" title="Galerías reales organizadas por categoría técnica." text="Las imágenes del sitio están divididas por tipo de trabajo para que el visitante entienda la experiencia de ISASA Panamá en campo: ductos, VRF, expansión directa, cuartos fríos, limpieza, mantenimiento, agua helada y ventilación." />
+          <SectionHeading eyebrow="Proyectos y trabajos" title="Galerías reales organizadas por categoría técnica." text="Las imágenes del sitio están divididas por tipo de trabajo para que el visitante entienda la experiencia de Ingeniería y Sistemas Acondicionados S.A. en campo: ductos, VRF, expansión directa, cuartos fríos, limpieza, mantenimiento, agua helada y ventilación." />
           <div className="project-category-grid">
             {projectCategories.map((category) => <ProjectCategoryCard key={category.slug} category={category} />)}
           </div>

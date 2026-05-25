@@ -76,7 +76,7 @@ export default function ServicioDetallePage({ params }: PageProps) {
         <section className="section-padding">
           <div className="container">
             <SectionHeading eyebrow="Trabajos relacionados" title="Imágenes reales vinculadas a este servicio." text="Las galerías permiten mostrar la experiencia de ISASA Panamá con fotografías de campo, organizadas por categoría técnica." />
-            {relatedCategories.map((category) => <ProjectGallery key={category.slug} category={category} limit={4} />)}
+            {relatedCategories.map((category) => <ProjectGallery key={category.slug} category={category} />)}
           </div>
         </section>
       )}
